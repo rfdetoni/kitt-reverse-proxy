@@ -32,6 +32,12 @@ function withoutFlagValue(args: readonly string[], name: string): string[] {
 
 async function main(): Promise<void> {
   const rawArgs = process.argv.slice(2);
+  if (rawArgs[0] === 'inspect-traffic') {
+    const { runTrafficInspector } = await import('./discovery/traffic-inspector.js');
+    process.exitCode = await runTrafficInspector(rawArgs.slice(1));
+    return;
+  }
+
   const controlPlaneCode = await runControlPlaneCli(rawArgs);
   if (controlPlaneCode !== null) {
     process.exitCode = controlPlaneCode;
